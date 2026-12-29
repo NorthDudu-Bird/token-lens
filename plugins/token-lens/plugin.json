@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "token-lens",
+  "version": "1.0.0",
+  "description": "在本机查看 Codex 每日用量、缓存、速度和 Dubias 模型行为指纹。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Token Lens",
+        "shortDescription": "用量 · 缓存 · 输出速度 · 模型指纹",
+        "longDescription": "从本机 Codex 日志统计用量，区分整体吞吐量与单请求速度。在本地使用 Dubias 给回复打分，查看指纹匹配和历史记录。",
+        "category": "Productivity",
+        "brandColor": "#3158D8",
+        "logo": "./assets/logo.svg",
+        "defaultPrompt": [
+          "打开我的 Codex 用量仪表盘",
+          "今天的 Token 用量和缓存命中率是多少？",
+          "打开模型指纹面板，查看最近的检测结果"
+        ]
+      }
+    }
+  }
+}

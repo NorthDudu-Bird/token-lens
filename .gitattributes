@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bin binary
+*.png binary
+*.zip binary
+/plugins/token-lens/app/vendor/** -text
+/plugins/token-lens/app/bank/** -text

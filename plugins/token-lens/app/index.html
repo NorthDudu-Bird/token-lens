@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token-lens" content="__NONCE__">
+<title>Token Lens · Codex 用量</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/panel.js"></script>
+<script defer src="/finger.js"></script>
+</head>
+<body>
+<header><div class="frame nav">
+<a class="brand" href="#usage"><img src="/logo.svg" width="34" height="34" alt="">Token Lens</a>
+<nav aria-label="功能">
+<a href="#usage" class="selected" id="usage-link"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 15v-3m5 3V5m5 10V9"/></svg>用量概览</a>
+<a href="#fingerprint" id="fingerprint-link"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0v3M4 18c2-3 2-4 2-7a6 6 0 0 1 12 0c0 4 0 6 1 8M8 20c1-3 1-5 1-9a3 3 0 0 1 6 0c0 4 0 7 1 10m-4-9c0 3 0 6-1 9"/></svg>模型指纹</a>
+</nav>
+<span class="status" id="state" role="status">正在连接本机</span>
+</div></header>
+<main class="frame">
+<div id="usage">
+<div class="heading">
+<div><h1>今日用量</h1><p id="summary">正在读取 Codex 本机日志…</p></div>
+<div class="pill" id="latestModel">Codex</div>
+</div>
+<div class="cards">
+<section class="primary"><div class="card-title">总 Tokens <span class="badge" id="date"></span></div><strong id="total">—</strong><p id="raw">含缓存输入</p></section>
+<section><div class="card-title">输出 Tokens <svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></div><strong id="out">—</strong><p id="reason">含推理输出</p></section>
+<section><div class="card-title">输入缓存命中率 <svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0-1 10M20 3v6h-6"/></svg></div><strong class="teal" id="cache">—</strong><p id="saved">缓存输入 ÷ 输入</p></section>
+<section><div class="card-title">整体吞吐量 <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></div><strong class="blue"><span id="speed">—</span> <em>tok/s</em></strong><p>过去 60 秒 · 全部会话</p></section>
+</div>
+<div class="charts">
+<section>
+<div class="row"><h2>每日趋势</h2><div class="controls">
+<select id="metric" aria-label="趋势指标"><option value="5">总 Tokens</option><option value="0">全部输入</option><option value="1">缓存输入</option><option value="6">未缓存输入</option><option value="2">输出</option><option value="3">推理输出</option><option value="7">命中率</option></select>
+<div class="switch" id="ranges"><button class="active" data-n="7">7 天</button><button data-n="30">30 天</button><button data-n="90">90 天</button></div></div></div>
+<div id="trend" class="plot" role="img" aria-label="每日趋势图"></div>
+<p id="sum"></p>
+</section>
+<section>
+<div class="row"><h2>吞吐量 <span>最近 15 分钟</span></h2><span class="legend">输出 · tok/s</span></div>
+<div id="line" class="plot" role="img" aria-label="最近 15 分钟的输出吞吐量"></div><p id="last"></p>
+</section>
+</div>
+<section id="latency">
+<div class="row"><div><h2>单请求速度估算</h2><p id="sampleCount">最近 7 天 · 只计单请求回合</p></div><select aria-label="选择速度统计模型" id="speedModel"></select></div>
+<div class="speed-grid"><div>输出中位数<strong id="estSpeed">—</strong></div><div>首个 Token 等待中位数<strong id="estFirst">—</strong></div></div>
+</section>
+<section id="daily">
+<div class="row"><h2>每日明细</h2><button id="export" class="outline" disabled><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v13m-5-5 5 5 5-5"/></svg>导出全部 CSV</button></div>
+<div class="scroll"><table><thead><tr><th>本地日期</th><th>总 Tokens</th><th>全部输入</th><th>缓存输入</th><th>未缓存输入</th><th>命中率</th><th>输出</th><th>其中推理</th><th>用量记录</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="warn" role="status"></div>
+<details><summary id="info">统计说明</summary>
+<p>按本地日期汇总 sessions 与 archived_sessions 中的用量事件。累计值连续重复时跳过，新增事件只取该次用量，以免重复计算分支继承的历史。无记录日期在图中按零绘制，明细和导出只列有记录的日期。缺失日志、未写入日志的临时会话及其他设备的使用量无法统计。</p>
+<p>总量等于输入加输出。输入包含缓存，输出包含推理。这些计数不能直接折算为订阅额度或费用。整体吞吐量是近 60 秒记账的输出除以 60，包含等待和工具时间，多个会话可以同时计入。</p>
+<p>估算仅使用最近 7 天内成功完成、恰有一条新增用量记录、输出至少 100 tokens 且计时有效的回合。每个回合的估算速度 = 输出量 ÷（总时长 − 首个 token 的等待时间），再按模型取中位数。含推理，可能有其他开销，不能视作服务器实测解码速率。模型名称与模式来自客户端最后活跃日志。</p>
+</details>
+</section>
+</div>
+
+<div id="fingerprint" hidden>
+<div class="heading"><div><h1>模型指纹</h1><p>通过模型选数字的习惯，比较它与参考库中各个模型的相似程度。</p></div><span class="pill" id="bankLabel">Dubias · 本地评分</span></div>
+<div id="fpError" class="notice error" role="alert" hidden></div>
+<div class="fp-grid">
+<section class="sampling">
+<div class="row"><h2>获取样本</h2><div class="switch" id="modes"><button class="active" data-mode="auto">Codex 取样</button><button data-mode="manual">手动粘贴</button></div></div>
+<div id="auto">
+<div class="fields"><label>请求模型<select id="autoModel"></select></label><label>推理强度<select id="effort"></select></label></div>
+<p id="bankWarning" class="notice" hidden></p>
+<div class="steps">
+<div><b>1</b><div><h3>独立取样</h3><p>通过本机 Codex CLI 串行发出 3 道数字题。每题都在新的临时会话中完成。</p></div></div>
+<div><b>2</b><div><h3>本机比对</h3><p>用 Dubias 分析数字频率、位置和顺序。仅将完整结果摘要保存在本机。</p></div></div>
+</div>
+<p class="notice" id="costNote">取样会消耗 ChatGPT 的 Codex 额度。这里测试新请求，与已有对话的上下文和 Persistent 模式独立。</p>
+<button class="action wide" id="start" disabled>开始 3 次取样</button>
+<div class="job" id="job" hidden><div class="row"><b id="jobName">取样中</b><button class="outline" id="cancel">停止取样</button></div><progress id="progress" max="3" value="0"></progress><p id="jobDetail"></p></div>
+</div>
+<div id="manual" hidden>
+<p class="intro">每题单开一个对话，按原文发送，不用代码或工具生成数字。按顺序粘贴回答。若已在 Dubias 获取样本，可直接修改每题的目标个数。</p>
+<label>预期模型（仅作对照）<select id="manualModel"></select></label>
+<div id="questions"></div>
+<div class="row"><button class="outline" id="newSet">换一组题</button><button class="action" id="score" disabled>本机分析</button></div>
+</div>
+</section>
+<section class="report">
+<div class="row"><h2>匹配结果</h2><button id="saveReport" class="inline" hidden>保存 JSON ↓</button></div>
+<div id="emptyResult"><svg viewBox="0 0 120 94" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+<path d="M20 45a40 40 0 0 1 80 0v4M20 61c5-5 8-11 8-16a32 32 0 0 1 64 0v12M24 70a43 43 0 0 0 12-25 24 24 0 0 1 48 0c0 10 4 19 9 23M31 76c9-11 13-20 13-31a16 16 0 0 1 32 0c0 11 4 21 10 29M38 80c9-10 14-22 14-35a8 8 0 0 1 16 0c0 14 4 24 11 34M46 84c9-13 14-26 14-39M57 83l4-11m6 3 3 7"/><path d="M9 50h102" stroke="#14a789" stroke-width="2"/></svg>
+<h3>等待数字样本</h3><p>一至两份有效回复可查看排名。<br>三份有效回复才能计算库内置信度。</p></div>
+<div id="result" hidden aria-live="polite"><p id="resultWhen"></p><h3 id="resultTitle"></h3><p id="resultLead"></p><div id="ranking"></div><div id="diagnostics"></div><p id="resultHint" class="notice"></p></div>
+<div class="meaning"><h3>怎样理解置信度？</h3><p>它只描述候选模型在参考库内的相对匹配程度。相邻版本可能混淆，库外模型也可能得到高分。结果不能证明服务端身份、能力下降或推理预算变化。</p></div>
+</section>
+</div>
+<section id="past">
+<div class="row"><h2>检测历史 <span id="numReports"></span></h2><div class="controls"><button class="inline" id="historyExport" disabled>导出 JSON ↓</button><button class="inline muted" id="clear" disabled>清空历史</button></div></div>
+<p class="intro">最多保留 100 次完整检测的本机摘要，点击记录可回看。不会保存原始回复或密钥。</p>
+<div id="noHistory">尚无完整检测记录</div>
+<div class="scroll" id="historyScroll" hidden><table><thead><tr><th>本地时间</th><th>来源</th><th>预期模型</th><th>推理强度</th><th>第一候选</th><th>库内置信度</th><th>对照</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+</section>
+</div>
+<footer><span>Token Lens 1.0 · 仅本机访问</span><span id="footerNote">每 5 秒自动更新 · 关闭页面约 5 分钟后退出</span></footer>
+</main>
+<dialog id="confirm"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="row"><button class="outline" id="no">取消</button><button class="action" id="yes">确认</button></div></dialog>
+<div id="tip" hidden></div>
+<div id="toast" hidden role="status"></div>
+</body></html>

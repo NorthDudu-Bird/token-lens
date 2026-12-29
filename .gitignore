@@ -1,0 +1,37 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Machine-specific data and exported reports
+.env
+.env.*
+.codex/
+sessions/
+archived_sessions/
+history/
+*.jsonl
+*.jsonl.zst
+*.sqlite*
+*.db
+*.log
+*.toml
+*.csv
+*.zip
+*.bundle
+*.pem
+*.key
+TokenLens-*.json
+Astra-*.json
+outputs/
+work/
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 用量仪表盘"
+  short_description: "查看每日 Token 用量、缓存命中率、吞吐量与首个 Token 延迟"
+  default_prompt: "请用 $token-dashboard 打开本机 Codex 用量仪表盘。"
