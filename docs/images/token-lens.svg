@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="206" viewBox="0 0 1200 206" role="img" aria-labelledby="title desc">
+  <title id="title">Token Lens</title>
+  <desc id="desc">Codex plugin for Windows. A token activity graph meets a fingerprint.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="0.3">
+      <stop stop-color="#102246"/><stop offset="0.62" stop-color="#19366d"/><stop offset="1" stop-color="#234c95"/>
+    </linearGradient>
+    <linearGradient id="line">
+      <stop stop-color="#6787f6" stop-opacity="0"/><stop offset="0.35" stop-color="#81aaff"/><stop offset="1" stop-color="#71f7d5"/>
+    </linearGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#3acdb8" stop-opacity=".35"/><stop offset="1" stop-color="#47c7f1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="print" x1="0" x2="0.8" y1="1" y2="0">
+      <stop stop-color="#6affcd"/><stop offset="1" stop-color="#d9f3ff"/>
+    </linearGradient>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.35" fill="#bfd7ff" opacity=".27"/>
+    </pattern>
+    <clipPath id="box"><rect width="1200" height="206" rx="22"/></clipPath>
+    <path id="trace" d="M502 149 L548 149 562 139 577 146 593 123 605 124 623 97 643 121 663 114 676 139 692 124 703 129 722 82 733 94 752 62 771 116 786 103 799 110 811 98 824 139 835 125 846 130 861 93 873 105 894 58 903 78 916 68 937 103 972 103"/>
+  </defs>
+  <g clip-path="url(#box)">
+    <rect width="1200" height="206" fill="url(#sky)"/>
+    <path d="M490 0H1200V206H490Z" fill="url(#dots)"/>
+    <g fill="none" stroke="#9abbff" stroke-width="1.3">
+      <circle cx="1055" cy="103" r="97" opacity=".22"/><circle cx="1055" cy="103" r="117" opacity=".12"/>
+      <circle cx="1055" cy="103" r="137" opacity=".09"/>
+    </g>
+    <path d="M502 149 L548 149 562 139 577 146 593 123 605 124 623 97 643 121 663 114 676 139 692 124 703 129 722 82 733 94 752 62 771 116 786 103 799 110 811 98 824 139 835 125 846 130 861 93 873 105 894 58 903 78 916 68 937 103 972 103 V206 H502Z" fill="url(#fill)"/>
+    <use href="#trace" stroke="url(#line)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="894" cy="58" r="11" fill="#62fbce" opacity=".18"/>
+    <circle cx="894" cy="58" r="4.5" fill="#88ffe1"/>
+    <g transform="translate(965 32.5) scale(1.5)" fill="none" stroke="url(#print)" stroke-linecap="round" stroke-width="3.2">
+      <path d="M20 45a40 40 0 0 1 80 0v4M20 61c5-5 8-11 8-16a32 32 0 0 1 64 0v12M24 70a43 43 0 0 0 12-25 24 24 0 0 1 48 0c0 10 4 19 9 23M31 76c9-11 13-20 13-31a16 16 0 0 1 32 0c0 11 4 21 10 29M38 80c9-10 14-22 14-35a8 8 0 0 1 16 0c0 14 4 24 11 34M46 84c9-13 14-26 14-39M57 83l4-11m6 3 3 7"/>
+    </g>
+    <g transform="translate(54 49) scale(1.68)">
+      <rect width="64" height="64" rx="16" fill="#385fee"/>
+      <path d="M15 32V22m9 18V14m9 27V20m9 12v-8" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <path d="M31 49a19 19 0 0 0 17-11m-5 6 10 10" fill="none" stroke="#86f7da" stroke-linecap="round" stroke-width="5"/>
+    </g>
+    <g font-family="Segoe UI,Arial,sans-serif">
+      <text x="192" y="109" fill="white" font-size="70" font-weight="700" letter-spacing="-3">Token Lens</text>
+      <text x="196" y="147" fill="#a5cbff" font-size="18" font-weight="600" letter-spacing="3">CODEX PLUGIN <tspan fill="#74f3cf">/</tspan> WINDOWS</text>
+    </g>
+  </g>
+</svg>
